@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宝可梦人格测试 - POKÉTYPE</title>
+  <style>
+    :root {
+      --bg: #fef7f0;
+      --panel: #ffffff;
+      --text: #2d1f1a;
+      --muted: #8a6f5f;
+      --line: #e8d5c4;
+      --soft: #fdf3e8;
+      --accent: #ff6b6b;
+      --accent-strong: #c92a2a;
+      --shadow: 0 16px 40px rgba(180, 120, 80, 0.12);
+      --radius: 24px;
+      --pokeball-red: #ee1515;
+      --pokeball-white: #f8f8f8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, #fff8f0 0, #fef7f0 36%, #faefe5 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-top: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(238, 21, 21, 0.18), rgba(238, 21, 21, 0.02));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent-strong);
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 680px;
+    }
+    .hero .sub {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 720px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+
+    .mini-panel {
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #faf5f0);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .stat-label { color: var(--muted); }
+    .stat-value { font-weight: 700; color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(180deg, var(--pokeball-red), #cc0f0f);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 20px rgba(238, 21, 21, 0.3);
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(238, 21, 21, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Question List */
+    .question-list {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .question:hover {
+      box-shadow: 0 8px 24px rgba(180, 120, 80, 0.08);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .question-title {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .option-btn.selected {
+      background: var(--soft);
+      border-color: var(--accent);
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    /* Result */
+    .result-card {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .result-image {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--line);
+      background: #fff;
+    }
+
+    .result-image svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .result-code {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--accent-strong);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .result-cn {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .result-intro {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .result-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      text-align: left;
+      background: var(--soft);
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Hero Section -->
+    <div id="heroSection" class="card hero">
+      <div class="eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        <span>POKÉTYPE 人格测试</span>
+      </div>
+      <h1>测测你是哪只搞怪宝可梦？</h1>
+      <p class="sub">
+        这不是正经的 MBTI，也不是严肃的心理测试。这是一次通往宝可梦世界的荒诞之旅！
+        通过一系列无厘头的问题，我们将揭示你内心深处住着哪只最沙雕、最搞怪、最不可思议的宝可梦。
+        准备好了吗？Gotta Go Funny!
+      </p>
+      
+      <div class="hero-grid">
+        <div class="mini-panel">
+          <h3 style="margin-bottom: 14px; font-size: 16px;">🎯 测试说明</h3>
+          <div class="stat-row">
+            <span class="stat-label">问题数量</span>
+            <span class="stat-value">30 道</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">维度分类</span>
+            <span class="stat-value">5 个维度 × 3 题</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">人格类型</span>
+            <span class="stat-value">24 种宝可梦</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">预计耗时</span>
+            <span class="stat-value">3-5 分钟</span>
+          </div>
+        </div>
+        <div class="mini-panel">
+          <h3 style="margin-bottom: 14px; font-size: 16px;">⚡ 维度解析</h3>
+          <div class="stat-row">
+            <span class="stat-label">能量值 (E/I)</span>
+            <span class="stat-value">社牛 vs 社恐</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">智商税 (S/N)</span>
+            <span class="stat-value">现实 vs 幻想</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">决策力 (T/F)</span>
+            <span class="stat-value">理性 vs 感性</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">行动派 (J/P)</span>
+            <span class="stat-value">计划 vs 随性</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">混乱度 (A/T)</span>
+            <span class="stat-value">稳定 vs 抓马</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="app.startTest()">开始测试！</button>
+    </div>
+
+    <!-- Question List -->
+    <div id="questionSection" class="card hero hidden">
+      <div class="eyebrow">
+        <span>答题中...</span>
+      </div>
+      <h2 style="margin-bottom: 8px;">请根据你的真实想法作答</h2>
+      <p class="sub">没有对错之分，选最符合你的选项即可～</p>
+      <div id="questionList" class="question-list"></div>
+      <button class="btn" onclick="app.submitAnswers()" style="width: 100%; margin-top: 24px;">提交答案，揭晓结果！</button>
+    </div>
+
+    <!-- Result Section -->
+    <div id="resultSection" class="card hero hidden">
+      <div class="result-card">
+        <div class="result-image" id="resultImage"></div>
+        <div class="result-code" id="resultCode"></div>
+        <div class="result-cn" id="resultCn"></div>
+        <div class="result-intro" id="resultIntro"></div>
+        <div class="result-desc" id="resultDesc"></div>
+        <button class="btn" onclick="app.restart()" style="margin-top: 24px;">再测一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
